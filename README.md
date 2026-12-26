@@ -1,0 +1,1 @@
+Infinite Technologies [01 December 2025 – 28 february 2026]] Hotel Bookers — Developed a room reservation platform with real-time availability, end-to-end booking flow, and an administrative dashboard using the MERN stack. 
