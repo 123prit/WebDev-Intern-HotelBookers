@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Auth Test</title>
+    <script src="https://unpkg.com/axios/dist/axios.min.js"></script>
+</head>
+<body>
+    <h1>Authentication Test</h1>
+    <button onclick="testConnection()">Test Connection</button>
+    <button onclick="testAuth()">Test Auth</button>
+    <div id="results"></div>
+
+    <script>
+        const results = document.getElementById('results');
+        
+        function log(message) {
+            results.innerHTML += '<pre>' + message + '</pre>';
+            console.log(message);
+        }
+
+        async function testConnection() {
+            try {
+                log('Testing connection to backend...');
+                const response = await axios.get('http://localhost:3000/api/user/test');
+                log('✅ Connection successful: ' + JSON.stringify(response.data, null, 2));
+            } catch (error) {
+                log('❌ Connection failed: ' + error.message);
+            }
+        }
+
+        async function testAuth() {
+            try {
+                log('Testing authenticated endpoint...');
+                const response = await axios.get('http://localhost:3000/api/user');
+                log('✅ Auth successful: ' + JSON.stringify(response.data, null, 2));
+            } catch (error) {
+                log('❌ Auth failed: ' + error.message);
+                if (error.response) {
+                    log('Status: ' + error.response.status);
+                    log('Response: ' + JSON.stringify(error.response.data, null, 2));
+                }
+            }
+        }
+    </script>
+</body>
+</html>
